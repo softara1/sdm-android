@@ -92,7 +92,7 @@ async function main() {
   };
   try {
     await until("SDM", 20000, () => fs.existsSync(path.join(data, "ipc.json")));
-    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.sdm.host";
+    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.misterdownloadmanager.host";
     if (spawnSync("reg", ["query", key], { stdio: "ignore" }).status === 0) {
       throw new Error("SDM's host is already registered (an installed copy): not touching it");
     }

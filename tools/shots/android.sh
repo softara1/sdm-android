@@ -18,8 +18,8 @@ OUT=$2
 mkdir -p "$OUT"
 
 PKG=org.softara.sdm.debug
-ACTIVITY=com.sdm.android.MainActivity
-TEST=com.sdm.android.TEST_DOWNLOAD
+ACTIVITY=com.misterdownloadmanager.android.MainActivity
+TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
 LAB=http://10.0.2.2:8090
 # Every adb call bounded, `wait_for`, MDM's transfer job.
 . "$(dirname "$0")/../android/device.sh"

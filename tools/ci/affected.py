@@ -120,7 +120,7 @@ RULES = [
     Rule("tools/safari/**", crates=("mdm-nmhost",), flags=("macos",), why="Safari's relay, tested on macOS"),
     # Android: the Gradle project and its tools.
     # phonebrowser.rs' tests check every text the browser's Kotlin side shows is translated.
-    Rule("android/app/src/main/java/com/sdm/android/*.kt", crates=("mdm-app",),
+    Rule("android/app/src/main/java/com/misterdownloadmanager/android/*.kt", crates=("mdm-app",),
          flags=("android",), why="phonebrowser.rs' tests read the browser's texts"),
     Rule("android/**", flags=("android",), why="the Android project", unless=("**/*.md",)),
     Rule("tools/android/**", flags=("android",), why="the Android build tools"),

@@ -18,7 +18,7 @@ q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
 send() { adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(q "$1")" > /dev/null 2>&1; }
 show() { send "show:$1"; sleep "${2:-3}"; }
 shot() {
-  N=$((N+1)); local name; name=$(printf '%03d-%s' "$N" "$1")
+  N=$((N+1)); local name; name=$(printf '%03d-%s' "$N" "$1" | tr ':' '_')
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
   sleep 1
   adb exec-out screencap -p > "$OUT/$name.png"

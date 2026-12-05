@@ -64,7 +64,8 @@ jobs:
           # the web-seed-only torrent: its one file is what the lab server generates at that address
           curl -fs http://127.0.0.1:8090/gen/20M/ws-test.bin -o "$S/ws-test.bin"
           mktorrent -a http://10.0.2.2:1/announce -w http://10.0.2.2:8090/gen/20M/ws-test.bin -l 18 -o "$T/webseed.torrent" "$S/ws-test.bin"
-          python3 tools/shots/torrent-fixtures.py tracker > "$RUNNER_TEMP/tracker.log" 2>&1 &
+          sudo ip addr add 10.0.2.2/32 dev lo || true
+          python3 -u tools/shots/torrent-fixtures.py tracker > "$RUNNER_TEMP/tracker.log" 2>&1 &
           aria2c -V --enable-dht=false --bt-enable-lpd=false --enable-peer-exchange=false --listen-port=6881 \
             --seed-ratio=0.0 --bt-seed-unverified=false -d "$S" "$T/single.torrent" "$T/multi.torrent" > "$RUNNER_TEMP/aria2.log" 2>&1 &
           sleep 15; tail -5 "$RUNNER_TEMP/aria2.log"; cat "$T/hash1.txt"

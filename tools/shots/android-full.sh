@@ -97,8 +97,12 @@ MAGNET="magnet:?xt=urn:btih:$HASH1&dn=$NAME1&tr=http%3A%2F%2F10.0.2.2%3A6969%2Fa
 note "== T1: magnet link ($NAME1)"
 send "$MAGNET"; sleep 8
 shot en-torrent-01-magnet-added
-sleep 20
+sleep 40
 shot en-torrent-02-magnet-progress
+tap_text "Download now"; sleep 12
+shot en-torrent-02b-magnet-after-download-now
+sleep 20
+shot en-torrent-02c-magnet-list
 state "magnet add"
 show phone-torrent:overview 4; shot en-torrent-03-details-overview
 show phone-torrent:files 3;    shot en-torrent-04-details-files
@@ -107,7 +111,7 @@ show phone-torrent:trackers 3; shot en-torrent-06-details-trackers
 back; sleep 1
 show phone-tab:downloads 2
 note "== T1b: pause then resume (real taps)"
-tap_text "Pause" ; sleep 3; shot en-torrent-07-after-pause-tap; state "pause tap"
+tap_text "Pause" || tap_text "Stop" ; sleep 3; shot en-torrent-07-after-pause-tap; state "pause tap"
 tap_text "Resume" || tap_text "Start" ; sleep 4; shot en-torrent-08-after-resume-tap; state "resume tap"
 sleep 25
 shot en-torrent-09-progress-later; state "wait"
@@ -119,7 +123,7 @@ adb shell run-as "$PKG" mkdir -p cache
 adb shell run-as "$PKG" cp /data/local/tmp/multi.torrent cache/multi.torrent
 send "/data/user/0/$PKG/cache/multi.torrent"; sleep 8
 shot en-torrent-10-torrent-file-dialog
-tap_text "Add" || tap_text "Download" || tap_text "OK"; sleep 8
+tap_text "Download now"; sleep 8
 shot en-torrent-11-torrent-file-added
 state "torrent file"
 sleep 25; shot en-torrent-12-both-running; state "both running"
@@ -130,7 +134,7 @@ adb shell chmod 644 /data/local/tmp/webseed.torrent
 adb shell run-as "$PKG" cp /data/local/tmp/webseed.torrent cache/webseed.torrent
 send "/data/user/0/$PKG/cache/webseed.torrent"; sleep 8
 shot en-torrent-13-webseed-dialog
-tap_text "Add" || tap_text "Download" || tap_text "OK"; sleep 15
+tap_text "Download now"; sleep 15
 shot en-torrent-14-webseed-progress; state "webseed"
 
 note "== T4: remove a torrent (real taps), then Settings -> Torrents"

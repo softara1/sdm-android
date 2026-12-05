@@ -90,7 +90,7 @@ function latestRun(repo, head) {
 const head = gitHead();
 if (!head) fail("no git checkout here");
 const versionCode = gitVersionCode();
-const repo = option("--repo", "anefzaoui/misterdownloadmanager");
+const repo = option("--repo", "softara1/sdm-android");
 const out = path.resolve(option("--out", path.join(ROOT, "target", "android-release")));
 const expectCert = option("--expect-cert", RELEASE_CERT_SHA256).replaceAll(":", "").toLowerCase();
 if (fs.existsSync(out) && fs.readdirSync(out).length) fail(`${out} isn't empty: pick another --out or empty it`);

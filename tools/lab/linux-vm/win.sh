@@ -20,7 +20,7 @@
 # object (e.g. '{"net_adapter":"none0"}'). MDM_NATIVE_ACCENT and
 # MDM_NATIVE_CONTRAST pass through to MDM (the Native theme's stand-ins for the system's).
 . ~/lab/env.sh
-data=$HOME/.local/share/misterdownloadmanager
+data=$HOME/.local/share/sdm
 state=/tmp/mdm-win.state
 cmd=$1; shift
 
@@ -35,12 +35,12 @@ mine() { wmctrl -lp | awk -v p="$PID" '$3 == p {print $1}'; }
 case "$cmd" in
   start)
     label=$1; lang=$2; mode=$3; theme=${4:-classic}
-    app=$HOME/lab/bin/$label/misterdownloadmanager
+    app=$HOME/lab/bin/$label/sdm
     # The last MDM gone for good first: a new one started while it still ends hands its command
     # line to it and leaves, and nothing is left running.
-    pkill -x misterdownloadm
-    for _ in $(seq 20); do pgrep -x misterdownloadm >/dev/null || break; sleep 0.5; done
-    pkill -9 -x misterdownloadm; sleep 1
+    pkill -x sdm
+    for _ in $(seq 20); do pgrep -x sdm >/dev/null || break; sleep 0.5; done
+    pkill -9 -x sdm; sleep 1
     [ -n "${MDM_STATE:-}" ] && cp "$MDM_STATE" "$data/downloads.json"
     python3 - "$data/downloads.json" "$lang" "$mode" "$theme" <<'PY'
 import json, os, sys
@@ -126,7 +126,7 @@ PY
     . "$state"; frame "$MAIN"
     ;;
   stop)
-    pkill -x misterdownloadm
+    pkill -x sdm
     ;;
   *) echo "win.sh start|open|close|theme|click|hover|press|release|key|stop"; exit 2 ;;
 esac

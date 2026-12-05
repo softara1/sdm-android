@@ -6,9 +6,9 @@
 #   shots.sh <label> <main|fileinfo|show name> <lang> <light|dark>   e.g. shots.sh base extension de dark
 . ~/lab/env.sh
 label=$1; show=$2; lang=$3; mode=$4
-app=$HOME/lab/bin/$label/misterdownloadmanager
-data=$HOME/.local/share/misterdownloadmanager
-pkill -x misterdownloadm; sleep 2
+app=$HOME/lab/bin/$label/sdm
+data=$HOME/.local/share/sdm
+pkill -x sdm; sleep 2
 # MDM_STATE: a saved list and settings put back first, so builds compared see the same list.
 [ -n "${MDM_STATE:-}" ] && cp "$MDM_STATE" "$data/downloads.json"
 # MDM_SEEN: the browsers whose extension reached MDM, "Name<TAB>version" lines with "\n"

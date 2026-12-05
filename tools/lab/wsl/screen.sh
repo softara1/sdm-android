@@ -34,10 +34,10 @@ case "${1:-status}" in
   stop)
     exec 9>"$HOME/lab/screen.lock"
     flock -n 9 || { echo "shots.sh is running (~/lab/screen.lock): not stopped"; exit 1; }
-    pkill -u "$(id -u)" -x misterdownloadm
+    pkill -u "$(id -u)" -x sdm
     pkill -u "$(id -u)" -x labserver
     sleep 1
-    pkill -9 -u "$(id -u)" -x misterdownloadm
+    pkill -9 -u "$(id -u)" -x sdm
     pkill -u "$(id -u)" -x metacity
     [ -f "$run/dbus.pid" ] && kill "$(cat "$run/dbus.pid")" 2>/dev/null; rm -f "$run/dbus.pid" "$run/bus"
     pkill -u "$(id -u)" -x Xvfb

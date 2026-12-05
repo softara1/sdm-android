@@ -1,6 +1,6 @@
 # OpenSSF Scorecard: a public, automated check of the repository's security practices (pinned
 # actions, branch protection, signed releases, token permissions...). The result shows on
-# https://scorecard.dev/viewer/?uri=github.com/anefzaoui/misterdownloadmanager and, with
+# https://scorecard.dev/viewer/?uri=github.com/softara1/sdm-android and, with
 # upload-sarif, in the Security tab. Read-only except for the result upload.
 name: Scorecard
 

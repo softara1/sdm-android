@@ -45,8 +45,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "release"))
 import version as mdm_version  # noqa: E402  (tools/release/version.py: versions' order)
-REPO = "anefzaoui/misterdownloadmanager"
-MAINTAINER = "anefzaoui"
+REPO = "softara1/sdm-android"
+MAINTAINER = "softara1"
 API = "https://api.github.com"
 # The README's round avatars (`readme`), committed: GitHub can't round an image in a README.
 README_AVATARS = ROOT / "art" / "contributors"
@@ -68,7 +68,7 @@ def _token() -> str:
 def _get(url: str) -> tuple[object, dict]:
     """One GET of the API, as (JSON, headers). Waits out a short secondary rate limit (up to a
     minute, three times) and GitHub's own passing errors; raises on anything else."""
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "misterdownloadmanager-contributors",
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "sdm-contributors",
                "X-GitHub-Api-Version": "2022-11-28"}
     if _token():
         headers["Authorization"] = f"Bearer {_token()}"
@@ -305,7 +305,7 @@ def refresh_readme() -> int:
     for p in people:
         name = f"{p['login'].lower()}.png"
         keep.add(name)
-        req = urllib.request.Request(avatar(p["avatar"], README_SIZE), headers={"User-Agent": "misterdownloadmanager-contributors"})
+        req = urllib.request.Request(avatar(p["avatar"], README_SIZE), headers={"User-Agent": "sdm-contributors"})
         with urllib.request.urlopen(req, timeout=20) as r:
             png = round_png(r.read(), README_SIZE)
         target = README_AVATARS / name

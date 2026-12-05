@@ -1,4 +1,4 @@
-﻿; Mister Download Manager's installer in Estonian: tools/installer/languages.py
+﻿; SDM's installer in Estonian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -303,13 +303,13 @@ AutoStartProgramGroupDescription=Käivitus:
 AutoStartProgram=Käivita %1 automaatselt
 AddonHostProgramNotFound=Programmi %1 ei leitud valitud kaustast.%n%nKas soovite ikkagi jätkata?
 TaskBrowser=Seadista &brauseri integreerimine (Chrome, Edge, Brave, Firefox)
-TaskTorrents=Ava &torrent-failid ja magnetlingid rakendusega Mister Download Manager
-TaskStartup=Käivita Mister Download Manager &Windowsi käivitamisel
+TaskTorrents=Ava &torrent-failid ja magnetlingid rakendusega SDM
+TaskStartup=Käivita SDM &Windowsi käivitamisel
 TaskGroupOther=Muu:
-Launch=Käivita Mister Download Manager
+Launch=Käivita SDM
 KeepData=Kas kustutada ka teie allalaadimiste loend ja sätted?%n%nTeie allalaaditud faile ei puudutata kummalgi juhul.
 NeedRuntimeTitle=Microsofti komponent on puudu
-NeedRuntime=Mister Download Manager vajab paketti Microsoft Visual C++ Redistributable, mis on Windowsi tasuta komponent ja selles arvutis puudub või on kahjustatud.%n%nInstalliprogramm saab selle Microsoftilt alla laadida ja kohe installida. Windows küsib enne selleks luba.
+NeedRuntime=SDM vajab paketti Microsoft Visual C++ Redistributable, mis on Windowsi tasuta komponent ja selles arvutis puudub või on kahjustatud.%n%nInstalliprogramm saab selle Microsoftilt alla laadida ja kohe installida. Windows küsib enne selleks luba.
 NeedStillMissing=See on endiselt puudu.
 NeedDownload=&Laadi alla ja installi
 NeedContinue=&Jätka ikkagi
@@ -319,5 +319,5 @@ NeedDownloadFailed=Allalaadimine nurjus:%n%n%1
 NeedNotFromMicrosoft=Installiprogrammil ei õnnestunud kinnitada, et allalaaditud fail pärineb Microsoftilt, seega seda ei käivitatud.
 NeedInstallFailed=Microsofti komponendi installimine ei lõppenud (kood %1).
 NeedRendererTitle=Graafikadraiver võib puududa või olla aegunud
-NeedRenderer=Mister Download Manager ei saanud selles arvutis akende kuvamiseks kasutada Direct3D 12 tuge. Käivitumisel proovitakse kasutada OpenGL-i, kuid aken ei pruugi avaneda.%n%nVärskendage graafikadraiverit Windows Update'i kaudu või arvuti või graafikakaardi tootja (Intel, AMD või NVIDIA) veebisaidilt. Rakenduse Mister Download Manager jaoks pole vaja midagi eraldi alla laadida.
+NeedRenderer=SDM ei saanud selles arvutis akende kuvamiseks kasutada Direct3D 12 tuge. Käivitumisel proovitakse kasutada OpenGL-i, kuid aken ei pruugi avaneda.%n%nVärskendage graafikadraiverit Windows Update'i kaudu või arvuti või graafikakaardi tootja (Intel, AMD või NVIDIA) veebisaidilt. Rakenduse SDM jaoks pole vaja midagi eraldi alla laadida.
 NeedHelp=Ava &spikker

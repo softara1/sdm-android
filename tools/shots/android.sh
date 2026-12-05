@@ -18,8 +18,8 @@ OUT=$2
 mkdir -p "$OUT"
 
 PKG=org.softara.sdm.debug
-ACTIVITY=com.misterdownloadmanager.android.MainActivity
-TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
+ACTIVITY=com.sdm.android.MainActivity
+TEST=com.sdm.android.TEST_DOWNLOAD
 LAB=http://10.0.2.2:8090
 # Every adb call bounded, `wait_for`, MDM's transfer job.
 . "$(dirname "$0")/../android/device.sh"
@@ -84,7 +84,7 @@ fresh_in() {
   adb shell am force-stop "$PKG" || true
   adb shell pm clear "$PKG" > /dev/null
   # The last language's files, so these keep their names (and the emulator its room).
-  adb shell rm -rf /sdcard/Download/MisterDownloadManager
+  adb shell rm -rf /sdcard/Download/SDM
   adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
   printf '{"next_id":1,"items":[],"settings":{"language":"%s","language_asked":true,"helpers_asked":true,"extension_never_ask":true,"show_progress":false}}' "$lang" > "$OUT/.seed.json"
   adb push "$OUT/.seed.json" /data/local/tmp/mdm-seed.json > /dev/null

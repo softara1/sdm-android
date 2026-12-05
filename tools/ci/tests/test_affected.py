@@ -195,9 +195,9 @@ class OtherJobs(unittest.TestCase):
 
 class Content(unittest.TestCase):
     def test_a_help_link_anywhere_is_the_apps(self):
-        diff = {"crates/mcp/src/lib.rs": ['+    let u = "https://misterdownloadmanager.com/help/x.html";']}
+        diff = {"crates/mcp/src/lib.rs": ['+    let u = "https://softara.yoo7.com/help/x.html";']}
         self.assertIn("mdm-app", run("crates/mcp/src/lib.rs", diff=diff).affected)
-        diff = {"extension/popup.js": ['+  open("https://misterdownloadmanager.com/help/");']}
+        diff = {"extension/popup.js": ['+  open("https://softara.yoo7.com/help/");']}
         self.assertIn("mdm-app", run("extension/popup.js", diff=diff).affected)
 
 

@@ -7,11 +7,11 @@ Building from source for yourself needs none of this: see [README.md](README.md)
 
 | File | Edition | For |
 |---|---|---|
-| `MisterDownloadManager-<version>-android-play.aab` | `play` | Google Play (an app bundle: Play makes each phone's APK from it) |
-| `MisterDownloadManager-<version>-android-arm64-v8a.apk` | `full` | most phones (64-bit ARM) |
-| `MisterDownloadManager-<version>-android-armeabi-v7a.apk` | `full` | older 32-bit ARM phones |
-| `MisterDownloadManager-<version>-android-x86_64.apk` | `full` | the emulator, x86 Chromebooks and tablets |
-| `MisterDownloadManager-<version>-android-universal.apk` | `full` | any of them (all three, the largest) |
+| `SDM-<version>-android-play.aab` | `play` | Google Play (an app bundle: Play makes each phone's APK from it) |
+| `SDM-<version>-android-arm64-v8a.apk` | `full` | most phones (64-bit ARM) |
+| `SDM-<version>-android-armeabi-v7a.apk` | `full` | older 32-bit ARM phones |
+| `SDM-<version>-android-x86_64.apk` | `full` | the emulator, x86 Chromebooks and tablets |
+| `SDM-<version>-android-universal.apk` | `full` | any of them (all three, the largest) |
 | `release-name.txt`, `release-notes.txt` | | the Play Console's release name and notes |
 | `SHA256SUMS.txt` | | every file's SHA-256 |
 
@@ -136,7 +136,7 @@ computer's own debug key:
 node tools/android/build-android.mjs dev --install
 ```
 
-It writes `target/android-dev/MisterDownloadManager-<version>-android-play-arm64-v8a-dev.apk`
+It writes `target/android-dev/SDM-<version>-android-play-arm64-v8a-dev.apk`
 and, with `--install`, puts it on the phone `adb` sees (USB debugging on; `--device <serial>`
 picks one of several). Its app id ends in `.debug`, so it installs beside a release, never over
 it. `--edition full`, `--abi x86_64` (the emulator) and `--cargo-profile` change what it builds;

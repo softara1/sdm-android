@@ -78,7 +78,7 @@ BUILDS = [("windows", "x86_64", "win64"), ("windows", "aarch64", "winarm64")]
 # (system, processor) as Rust names them, and the name of MDM's own build for it.
 OWN_BUILDS = [("windows", "x86_64", "win64"), ("windows", "aarch64", "winarm64"),
               ("windows", "x86", "win32")]
-MDM_REPO = "anefzaoui/misterdownloadmanager"
+MDM_REPO = "softara1/sdm-android"
 AGENT = "mdm-ffmpeg-list"
 MESA_REPO = "pal1000/mesa-dist-win"
 # (system, processor) as Rust names them, and the files MDM takes from pal1000's archive for it,
@@ -86,7 +86,7 @@ MESA_REPO = "pal1000/mesa-dist-win"
 # its 32-bit archive has no llvmpipe OpenGL files.
 MESA_BUILDS = [("windows", "x86_64", ["x64/opengl32.dll", "x64/libgallium_wgl.dll"])]
 HEADER = (
-    "# The ffmpeg builds Mister Download Manager installs: its own (`own` lines, built by\n"
+    "# The ffmpeg builds SDM installs: its own (`own` lines, built by\n"
     "# tools/ffmpeg/build.sh), else BtbN's LGPL shared builds (`build` lines, what MDMs from\n"
     "# before its own take), each hashed by tools/release/ffmpeg_list.py. MDM installs one\n"
     "# only when this list carries MDM's release key's signature (ffmpeg-builds.txt.sig) and\n"

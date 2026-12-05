@@ -13,7 +13,7 @@
 //       (arm64-v8a), libmdm.so with the android-dev profile (no whole-program optimisation,
 //       incremental), the debug build type (signed with this computer's debug key, the app id
 //       ending in .debug, so it installs beside a release). Copied to --out
-//       (target/android-dev) as MisterDownloadManager-<version>-android-<edition>-<abi>-dev.apk;
+//       (target/android-dev) as SDM-<version>-android-<edition>-<abi>-dev.apk;
 //       --install puts it on the phone or emulator adb sees (--device picks one of several).
 //
 //   node tools/android/build-android.mjs release [--out <dir>] [--version-name 0.6.0]

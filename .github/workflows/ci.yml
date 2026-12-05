@@ -195,7 +195,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           cargo build --release -p mdm-nmhost
-          tools/safari/selftest.sh target/release/misterdownloadmanager-nmhost
+          tools/safari/selftest.sh target/release/sdm-nmhost
 
   # Every run, whatever it affects: the formatting, the English catalog against the code, and the
   # analyzer's own tests (every tracked file classified, every file a crate reads mapped to it).

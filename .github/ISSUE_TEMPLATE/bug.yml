@@ -3,14 +3,14 @@
 # Installed with are text fields, not dropdowns: GitHub's page showed a dropdown's value from the
 # address for a moment, then put it back to none.
 name: Bug report
-description: Something in Mister Download Manager doesn't work as it should.
+description: Something in SDM doesn't work as it should.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for taking the time. **Help → Report a problem** in MDM opens this form with your version and system already filled in.
-        A security problem? Please don't report it here: see the [security page](https://misterdownloadmanager.com/security.html).
+        A security problem? Please don't report it here: see the [security page](https://softara.yoo7.com/security.html).
   - type: input
     id: os
     attributes:
@@ -97,11 +97,11 @@ body:
     attributes:
       label: Log or screenshots
       description: |
-        A download's recent events: hover over its **Status** in the list. A crash: crash.log in MDM's data folder (Windows: %APPDATA%\misterdownloadmanager). Drag screenshots in here.
+        A download's recent events: hover over its **Status** in the list. A crash: crash.log in MDM's data folder (Windows: %APPDATA%\sdm). Drag screenshots in here.
   - type: checkboxes
     id: searched
     attributes:
       label: Before you send it
       options:
-        - label: I looked through the [open issues](https://github.com/anefzaoui/misterdownloadmanager/issues) and this one isn't there yet.
+        - label: I looked through the [open issues](https://github.com/softara1/sdm-android/issues) and this one isn't there yet.
           required: true

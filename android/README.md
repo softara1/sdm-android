@@ -93,7 +93,7 @@ the browser add-on asks them): its picture and sound merged into an MP4 and its 
 MP3 by the APK's own ffmpeg, each checked with ffprobe. Every command line MDM and yt-dlp run
 with that ffmpeg is tested in the emulator too, whenever its recipe changes
 (`.github/workflows/ffmpeg-android.yml`, `tools/ffmpeg/test.py --adb`). Its screenshots, notifications and logs are the run's artifacts. A debug build takes three
-test extras for this, `com.misterdownloadmanager.android.TEST_DOWNLOAD` (an address downloaded
+test extras for this, `org.softara.sdm.TEST_DOWNLOAD` (an address downloaded
 at once), `...TEST_QUEUE` (addresses added to the main queue, which starts) and
 `...TEST_RELAUNCH` (the screen started again, as Android does for a change it doesn't hand
 over); a release build ignores them. The release build runs in an emulator too, in the release
@@ -182,7 +182,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   with big buttons at the bottom (a few rarely used ones, such as Torrent settings, are drawn a
   little smaller to fit); pages slide in, menus rise from the bottom; **Back** closes the page,
   menu or selection in front, and on the list sends the app to the background
-- Downloads in `Download/MisterDownloadManager`, each type in its category's folder (made when
+- Downloads in `Download/SDM`, each type in its category's folder (made when
   a download first needs it, without asking; a folder elsewhere that isn't there is asked about);
   what a download needs to go on (its resume state) in the app's own storage, not beside the file
   (the phone's media database keeps a row for each file there and fought each save of it; one

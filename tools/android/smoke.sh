@@ -15,7 +15,7 @@
 #   tools/android/smoke.sh [--release] <full.apk> <play.apk> <out folder>
 #
 # --release: the release build (.github/workflows/android-release.yml), with its own package
-# (com.misterdownloadmanager.android, not .debug) and none of a debug build's test extras: each
+# (com.sdm.android, not .debug) and none of a debug build's test extras: each
 # edition's first start, one download from the lab server handed over as a second launch of the
 # app hands one to the running copy, and no crash.
 #
@@ -41,9 +41,9 @@ PKG=org.softara.sdm.debug
 . "$(dirname "$0")/device.sh"
 # The app's own storage (getFilesDir()/mdm: the list, the settings, the logs, ipc.json).
 APPDATA=/data/user/0/$PKG/files/mdm
-ACTIVITY=com.misterdownloadmanager.android.MainActivity
-TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
-TEST_QUEUE=com.misterdownloadmanager.android.TEST_QUEUE
+ACTIVITY=com.sdm.android.MainActivity
+TEST=com.sdm.android.TEST_DOWNLOAD
+TEST_QUEUE=com.sdm.android.TEST_QUEUE
 # 48 MB at 256 KB/s over one connection: still running for the whole test. The lab server's rate
 # is per connection, so without max_conns MDM's several connections finished it in ~20 s, before
 # the second look at the notification (CI run 46209215041). Its `&` must reach the device's shell
@@ -411,7 +411,7 @@ echo "== relaunched by Android (a configuration change it doesn't hand over): th
 # debug build's TEST_RELAUNCH relaunches it as Android does (Activity.recreate).
 first_pid=$(adb shell pidof "$PKG" | tr -d '
 ')
-adb shell am start -n "$PKG/$ACTIVITY" --ez com.misterdownloadmanager.android.TEST_RELAUNCH true
+adb shell am start -n "$PKG/$ACTIVITY" --ez com.sdm.android.TEST_RELAUNCH true
 relaunched() {
   local now
   now=$(adb shell pidof "$PKG" | tr -d '
@@ -525,7 +525,7 @@ adb shell cmd statusbar collapse
 # the runner's network, which a test shouldn't fail on; the result is in the log either way
 # (`the ad blocker: loaded in N ms (M rules compiled)`, or why the lists weren't downloaded).
 echo "== the browser: it opens, and its block lists download (advisory)"
-adb shell am start -n "$PKG/$ACTIVITY" --ez com.misterdownloadmanager.android.OPEN_BROWSER true
+adb shell am start -n "$PKG/$ACTIVITY" --ez com.sdm.android.OPEN_BROWSER true
 lists=""
 for _ in $(seq 1 60); do
   lists=$(adb logcat -d | grep -E "the ad blocker: loaded in .* \([1-9][0-9]* rules compiled\)" | tail -n 1 || true)

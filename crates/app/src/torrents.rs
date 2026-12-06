@@ -1179,6 +1179,7 @@ impl Host {
         t.set_download_limit(*self.cap.lock().unwrap());
         t.set_upload_limit(*self.upload.lock().unwrap());
         let t = Arc::new(t);
+        t.spawn_web_seeds();
         *cell = Some(t.clone());
         *self.running.lock().unwrap() = Some(cfg);
         Ok(t)

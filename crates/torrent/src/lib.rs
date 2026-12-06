@@ -29,6 +29,7 @@ mod names;
 pub mod public_trackers;
 pub mod rename_plugin;
 mod tracker_http;
+mod webseed;
 pub mod trackers;
 mod watch;
 pub use names::{UnsafeName, check as check_names};
@@ -752,11 +753,30 @@ pub struct Torrents {
     /// Torrents being added again with their pieces kept ([`Torrents::readd`]): they read as
     /// before until the session has them back. Shared with `watch`'s thread.
     readding: Arc<Readding>,
+    /// Torrents being fetched from their web seeds (`webseed`), by info hash (lowercase).
+    web: std::sync::Mutex<std::collections::HashMap<String, Arc<webseed::Progress>>>,
     /// The open files of the torrents count in this ([`Config::open_files`]).
     budget: &'static OpenFiles,
     /// Serializes lifecycle operations per info hash so background releases and user actions
     /// cannot race on `<hash>.bitv`.
     ops: std::sync::Mutex<std::collections::HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
+}
+
+/// What the web-seed helper knows of one torrent.
+struct WebState {
+    since: Option<std::time::Instant>,
+    attempts: u32,
+    running: Arc<AtomicBool>,
+}
+
+impl Default for WebState {
+    fn default() -> WebState {
+        WebState {
+            since: None,
+            attempts: 0,
+            running: Arc::new(AtomicBool::new(false)),
+        }
+    }
 }
 
 pub(crate) type Handle = Arc<librqbit::ManagedTorrent>;
@@ -1313,6 +1333,7 @@ impl Torrents {
             checks,
             watch,
             pause_after_check: Default::default(),
+            web: Default::default(),
             readding,
             budget,
             ops: Default::default(),
@@ -1496,7 +1517,128 @@ impl Torrents {
     /// thread of their own, and at once after each change made here (#693). Never waits on
     /// librqbit: the window's thread asks this.
     pub fn seen(&self, hash: &str) -> Option<Stats> {
-        self.watch.get(hash).map(|s| s.stats.clone())
+        self.watch.get(hash).map(|s| {
+            let mut stats = s.stats.clone();
+            let web = self
+                .web
+                .lock()
+                .unwrap()
+                .get(&hash.to_ascii_lowercase())
+                .cloned();
+            if let Some(web) = web {
+                // Fetched from a web seed meanwhile: what it has so far, until librqbit checks it.
+                stats.done = stats.done.max(web.done().min(stats.total));
+                stats.down_speed = web.speed();
+            }
+            stats
+        })
+    }
+
+    /// Start the helper that fetches a torrent from its web seeds (BEP 19, `webseed`) when its
+    /// swarm gives nothing: no peer and no byte for 20 seconds. Call once, after the session
+    /// starts.
+    pub fn spawn_web_seeds(self: &Arc<Self>) {
+        let weak = Arc::downgrade(self);
+        tokio::spawn(async move {
+            let mut state: std::collections::HashMap<String, WebState> = Default::default();
+            loop {
+                tokio::time::sleep(Duration::from_secs(5)).await;
+                let Some(t) = weak.upgrade() else { break };
+                t.web_seed_tick(&mut state);
+            }
+        });
+    }
+
+    fn web_seed_tick(self: &Arc<Self>, state: &mut std::collections::HashMap<String, WebState>) {
+        let hashes = self.hashes();
+        state.retain(|h, _| hashes.contains(h));
+        for hash in hashes {
+            let Some(seen) = self.watch.get(&hash) else {
+                continue;
+            };
+            let st = seen.stats.clone();
+            let e = state.entry(hash.clone()).or_default();
+            if e.running.load(Ordering::SeqCst) {
+                continue;
+            }
+            if st.phase == Phase::Finished {
+                e.attempts = 0;
+                e.since = None;
+                continue;
+            }
+            let stalled = st.phase == Phase::Downloading
+                && st.peers_live == 0
+                && st.fetched == 0
+                && st.total > 0
+                && st.done < st.total;
+            if !stalled {
+                e.since = None;
+                continue;
+            }
+            let since = *e.since.get_or_insert_with(std::time::Instant::now);
+            if since.elapsed() < Duration::from_secs(20) || e.attempts >= 2 {
+                continue;
+            }
+            e.attempts += 1;
+            e.since = None;
+            e.running.store(true, Ordering::SeqCst);
+            let me = Arc::clone(self);
+            let flag = e.running.clone();
+            tokio::spawn(async move {
+                me.web_seed_run(&hash).await;
+                flag.store(false, Ordering::SeqCst);
+            });
+        }
+    }
+
+    async fn web_seed_run(self: Arc<Self>, hash: &str) {
+        let key = hash.to_ascii_lowercase();
+        if self.proxied {
+            return;
+        }
+        let Ok(bytes) = tokio::fs::read(self.session_dir.join(format!("{key}.torrent"))).await
+        else {
+            return;
+        };
+        let Some(info) = webseed::parse(&bytes) else {
+            return;
+        };
+        let Ok(tid) = id(hash) else { return };
+        let Some(h) = self.session.get(tid) else {
+            return;
+        };
+        let chosen = h.only_files();
+        drop(h);
+        let Ok(tid) = id(hash) else { return };
+        let Ok(details) = self.api.api_torrent_details(tid) else {
+            return;
+        };
+        let folder = PathBuf::from(details.output_folder);
+        let guard = tracker_http::Guard::new(None);
+        let Ok(client) = guard.configure(reqwest::Client::builder()).build() else {
+            return;
+        };
+        let progress = Arc::new(webseed::Progress::new());
+        self.web.lock().unwrap().insert(key.clone(), progress.clone());
+        let me = Arc::clone(&self);
+        let watched = key.clone();
+        let alive: Arc<dyn Fn() -> bool + Send + Sync> = Arc::new(move || {
+            me.watch
+                .get(&watched)
+                .is_some_and(|s| s.stats.phase == Phase::Downloading)
+        });
+        tracing::info!("torrents: {key} has no peers, fetching from its web seeds");
+        let res = webseed::fetch(&client, &info, &folder, chosen.as_deref(), &progress, &alive).await;
+        match res {
+            Ok(n) => {
+                tracing::info!("torrents: {key} fetched {n} bytes from a web seed, checking");
+                if let Err(e) = self.readd(hash, &bytes, true).await {
+                    tracing::warn!("torrents: {key} could not be checked after the web seed: {e}");
+                }
+            }
+            Err(e) => tracing::warn!("torrents: {key} web seed fetch stopped: {e}"),
+        }
+        self.web.lock().unwrap().remove(&key);
     }
 
     /// Its files (as in `Meta::files`), which are chosen (None: all), and the piece size, as

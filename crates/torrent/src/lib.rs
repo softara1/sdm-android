@@ -1561,7 +1561,9 @@ impl Torrents {
             if e.running.load(Ordering::SeqCst) {
                 continue;
             }
-            if st.phase == Phase::Finished {
+            // Finished, or paused by the person (a pause stops a web-seed fetch, a Start asks
+            // for another): the count of passes starts again.
+            if st.phase == Phase::Finished || st.phase == Phase::Paused {
                 e.attempts = 0;
                 e.since = None;
                 continue;

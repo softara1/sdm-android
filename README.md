@@ -33,17 +33,15 @@
 
 ## العربية
 
-**منزّل سودان (SDM)** تطبيق مجاني لتنزيل الملفات على أندرويد. يسرّع التنزيل بعدة اتصالات، ويكمل ما انقطع، ويلتقط الفيديو من المتصفح المدمج.
+**منزّل سودان (SDM)** تطبيق مجاني لتنزيل الملفات على أندرويد. يسرّع التنزيل بعدة اتصالات، ويكمل ما انقطع، ويدعم torrent وروابط magnet.
 
 ### المميزات
 
 | | |
 |---|---|
 | **تنزيل أسرع** | عدة اتصالات في وقت واحد، واستكمال التنزيل بعد الانقطاع. |
-| **متصفح مدمج** | يجد الفيديو في الصفحات ويعرض زر تنزيل فوقه، مع اختيار الجودة. |
-| **الجدولة** | طوابير متعددة، وتحديد سرعة التنزيل. |
 | **Torrent وmagnet** | تنزيل ملفات torrent وروابط magnet، مع مشاركة اختيارية. |
-| **تنزيل الفيديو** | من المواقع (yt-dlp وFFmpeg يُنزَّلان عند الحاجة وبموافقتك). |
+| **جدولة وقوائم انتظار** | قائمتا انتظار، وتحديد سرعة التنزيل. |
 | **ملفاتك في مكان واضح** | المجلد `Download/SDM`. |
 | **واجهة عربية** | من اليمين لليسار، مع الإنجليزية وأكثر من ٩٠ لغة. |
 
@@ -62,7 +60,6 @@
 - **هل التطبيق مجاني؟** نعم، مجاني تمامًا ومفتوح المصدر، ولا يحتاج حسابًا.
 - **أين تُحفظ الملفات؟** في مجلد `Download/SDM` في ذاكرة الهاتف.
 - **لماذا يحذّر أندرويد عند التثبيت؟** لأن التطبيق يُثبَّت مباشرة من ملف APK وليس من متجر. تحقق من بصمة التوقيع أعلاه ثم تابع.
-- **كيف أنزّل فيديو من موقع؟** افتح الصفحة في متصفح التطبيق المدمج، شغّل الفيديو، وسيظهر زر التنزيل فوقه.
 - **وجدت مشكلة؟** راجع [`SECURITY.md`](SECURITY.md) للمشاكل الأمنية و[`CONTRIBUTING.md`](CONTRIBUTING.md) للمساهمة.
 
 ### الرخصة والشكر
@@ -72,17 +69,15 @@ SDM برنامج حر برخصة **GPL-3.0-or-later**، وهو نسخة معدّ
 
 ## English
 
-**Sudan Download Manager (SDM)** is a free download manager for Android. It speeds downloads up with several connections, resumes broken ones, and catches videos from the built-in browser.
+**Sudan Download Manager (SDM)** is a free download manager for Android. It speeds downloads up with several connections, resumes broken ones, and supports torrent and magnet links.
 
 ### Features
 
 | | |
 |---|---|
 | **Faster downloads** | Several connections at once, with resume after a break. |
-| **Built-in browser** | Finds videos on pages and shows a Download button over them, with a quality picker. |
-| **Scheduler** | Several queues and a speed limiter. |
 | **Torrent and magnet** | Torrent files and magnet links, with optional sharing. |
-| **Video downloads** | From websites (yt-dlp and FFmpeg are fetched only when needed, with your consent). |
+| **Queues** | Two download queues and a speed limiter. |
 | **Your files in one place** | The `Download/SDM` folder. |
 | **Arabic interface** | Full right-to-left Arabic, English, and 90+ languages. |
 
@@ -101,7 +96,6 @@ SDM برنامج حر برخصة **GPL-3.0-or-later**، وهو نسخة معدّ
 - **Is it free?** Yes, fully free and open source, with no account.
 - **Where are my files saved?** In the `Download/SDM` folder in phone storage.
 - **Why does Android warn during install?** The app installs directly from an APK, not from a store. Check the signature fingerprint above, then continue.
-- **How do I download a video from a site?** Open the page in the built-in browser, play the video, and a Download button appears over it.
 - **Found a problem?** See [`SECURITY.md`](SECURITY.md) for security issues and [`CONTRIBUTING.md`](CONTRIBUTING.md) to contribute.
 
 ### Licence and credits

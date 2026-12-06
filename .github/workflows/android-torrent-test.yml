@@ -6,6 +6,10 @@ on:
       apk_run:
         description: "Run id of an Android build whose android-debug-apks artifact to test"
         required: true
+      only:
+        description: "Set to 'remove' to skip the 1.6 GB torrent"
+        required: false
+        default: ""
 permissions:
   contents: read
   actions: read
@@ -55,7 +59,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tools/shots/android-torrent.sh "$(find $RUNNER_TEMP/apks -name app-full-debug.apk | head -1)" "$RUNNER_TEMP/full-out" "$RUNNER_TEMP/torrents"
+          script: ONLY="${{ inputs.only }}" bash tools/shots/android-torrent.sh "$(find $RUNNER_TEMP/apks -name app-full-debug.apk | head -1)" "$RUNNER_TEMP/full-out" "$RUNNER_TEMP/torrents"
       - name: Logs
         if: always()
         run: |

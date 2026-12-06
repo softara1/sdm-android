@@ -113,6 +113,7 @@ add_torrent() { # file in $TDIR, shot prefix
   shot "$2-added"
 }
 
+if [ "${ONLY:-}" != remove ]; then
 note "== A: archive.org torrent (web seeds, trackers without peers): Softara-Essentials, 1.6 GB"
 add_torrent softara.torrent en-softara
 state "softara added"
@@ -137,6 +138,8 @@ show phone-torrent:overview 3; shot en-softara-finished-overview
 back; show phone-tab:downloads 2
 adb shell run-as "$PKG" cat files/mdm/logs/mdm.log > "$OUT/softara-app.log" 2>/dev/null
 
+fi
+
 note "== B: Debian netinst (public trackers, live peers)"
 add_torrent debian.torrent en-debian
 sleep 60; shot en-debian-progress-1; state "debian +75s"
@@ -147,17 +150,19 @@ GOT=$(adb shell sha256sum "$D" | awk '{print $1}'); WANT=$(cat "$TDIR/debian.sha
 note "sha256 on the phone: $GOT"; note "sha256 from debian.org: $WANT"
 [ "$GOT" = "$WANT" ] && note "RESULT B hash: MATCH" || note "RESULT B hash: MISMATCH"
 show phone-torrent:overview 3; shot en-debian-finished-overview
+tap_text "Start sharing"; sleep 8; shot en-debian-sharing-started
+show phone-torrent:overview 3; shot en-debian-sharing-overview
+note "-- sharing state (overview controls):"; grep -iE 'shar|upload' "$OUT"/*en-debian-sharing-overview.controls.txt | tee -a "$RES"
 show phone-torrent:peers 3; shot en-debian-finished-peers
 back; show phone-tab:downloads 2
 
 note "== C: remove by real tap"
 shot en-remove-0-list
-tap_text "More options"; sleep 2; shot en-remove-1-more-options
-tap_text "Select"; sleep 2; shot en-remove-2-select
-tap_text "debian"; sleep 2; shot en-remove-3-selected
-tap_text "Delete" || tap_text "Remove"; sleep 3; shot en-remove-4-dialog
-tap_text "Delete" || tap_text "Remove" || tap_text "Yes"; sleep 4; shot en-remove-5-after
+adb shell input swipe 400 746 400 746 1500; sleep 2; shot en-remove-1-long-press
+tap_text "Delete" || tap_text "Remove"; sleep 3; shot en-remove-2-after-first-tap
+tap_text "Delete" || tap_text "Remove" || tap_text "Yes" || tap_text "OK"; sleep 4; shot en-remove-3-after-confirm
 state "after remove"
+adb shell "ls /sdcard/Download/SDM/Torrents" | tee -a "$RES"
 adb shell run-as "$PKG" cat files/mdm/logs/mdm.log > "$OUT/en-torrent-app.log" 2>/dev/null
 adb logcat -d 2>/dev/null | grep -iE 'org.softara|rqbit|torrent' | tail -60 > "$OUT/logcat-torrent.txt"
 note DONE

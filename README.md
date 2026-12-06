@@ -1,13 +1,20 @@
 <div align="center">
 
-<img src="docs/img/icon.png" width="96" alt="SDM">
+<img src="docs/img/icon.png" width="110" alt="SDM">
 
 # Sudan Download Manager (SDM) | منزّل سودان
 
 **A free download manager for Android, with a full Arabic interface.**
 **مدير تنزيلات مجاني لأندرويد، بواجهة عربية كاملة.**
 
-[Softara Team | فريق سوفتارا](https://softara.yoo7.com) · [Support on Ko-fi](https://ko-fi.com/almoatn)
+<p>
+<img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue">
+<img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3DDC84">
+<img alt="Languages: العربية and English" src="https://img.shields.io/badge/languages-العربية%20%7C%20English-2ea44f">
+<img alt="Price: free" src="https://img.shields.io/badge/price-free-brightgreen">
+</p>
+
+[Softara Team | فريق سوفتارا](https://softara.yoo7.com) · [Support on Ko-fi](https://ko-fi.com/almoatn) · [Download | تنزيل](https://github.com/softara1/sdm-android/releases/latest)
 
 <img src="docs/img/home-en.png" width="300" alt="SDM home screen">
 
@@ -35,7 +42,7 @@
 </p>
 
 ### التثبيت
-1. نزّل ملف `SDM-1.0.0-android-arm64.apk` (يصلك من فريق سوفتارا عبر [منتدى سوفتارا](https://softara.yoo7.com)).
+1. نزّل ملف `SDM-1.0.0-android-arm64.apk` من [صفحة الإصدارات (Releases)](https://github.com/softara1/sdm-android/releases/latest) في هذا المستودع.
 2. افتح الملف على هاتفك؛ إذا طلب أندرويد الإذن، فعّل «التثبيت من مصادر غير معروفة» لمتصفحك أو مدير الملفات.
 3. التطبيق موقّع بمفتاح SDM الخاص بسوفتارا (بصمة الشهادة SHA-256 تبدأ بـ `a520e721`)، ورقم الإصدار 1.0.0 يظهر في شاشة «حول التطبيق».
 
@@ -70,7 +77,7 @@ SDM برنامج حر برخصة **GPL-3.0-or-later**، وهو نسخة معدّ
 </p>
 
 ### Install
-1. Get `SDM-1.0.0-android-arm64.apk` from the Softara team via the [Softara forum](https://softara.yoo7.com).
+1. Download `SDM-1.0.0-android-arm64.apk` from the [Releases page](https://github.com/softara1/sdm-android/releases/latest) of this repository.
 2. Open the file on your phone; if Android asks, allow "Install unknown apps" for your browser or file manager.
 3. The app is signed with Softara's SDM key (certificate SHA-256 starts with `a520e721`), and version 1.0.0 shows on the About screen.
 

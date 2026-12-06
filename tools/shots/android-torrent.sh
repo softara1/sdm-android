@@ -158,9 +158,10 @@ back; show phone-tab:downloads 2
 
 note "== C: remove by real tap"
 shot en-remove-0-list
-adb shell input swipe 400 746 400 746 1500; sleep 2; shot en-remove-1-long-press
+adb shell input swipe 400 550 400 550 1500; sleep 2; shot en-remove-1-long-press
 tap_text "Delete" || tap_text "Remove"; sleep 3; shot en-remove-2-after-first-tap
-tap_text "Delete" || tap_text "Remove" || tap_text "Yes" || tap_text "OK"; sleep 4; shot en-remove-3-after-confirm
+tap_text "Delete the file too" || tap_text "Remove from the list only"; sleep 2; shot en-remove-3-choice
+tap_text "Delete" || tap_text "Remove" || tap_text "Yes" || tap_text "OK"; sleep 4; shot en-remove-4-after-confirm
 state "after remove"
 adb shell "ls /sdcard/Download/SDM/Torrents" | tee -a "$RES"
 adb shell run-as "$PKG" cat files/mdm/logs/mdm.log > "$OUT/en-torrent-app.log" 2>/dev/null

@@ -126,7 +126,16 @@ shot en-torrent-10-torrent-file-dialog
 tap_text "Download now"; sleep 8
 shot en-torrent-11-torrent-file-added
 state "torrent file"
-sleep 25; shot en-torrent-12-both-running; state "both running"
+sleep 45; shot en-torrent-12-both-running; state "both running"
+note "== T2b: details pages and real taps on the multi-file torrent"
+show phone-torrent:overview 4; shot en-torrent-12a-multi-overview
+show phone-torrent:files 3;    shot en-torrent-12b-multi-files
+show phone-torrent:peers 3;    shot en-torrent-12c-multi-peers
+show phone-torrent:trackers 3; shot en-torrent-12d-multi-trackers
+back; sleep 1; show phone-tab:downloads 2
+tap_text "Pause sdm-multi"; sleep 4; shot en-torrent-12e-multi-paused; state "multi paused"
+tap_text "Resume sdm-multi" || tap_text "Start sdm-multi"; sleep 20; shot en-torrent-12f-multi-resumed; state "multi resumed"
+adb logcat -d 2>/dev/null | grep -iE 'sdm|rqbit|torrent|mdm' | tail -80 > "$OUT/logcat-torrent.txt"
 
 note "== T3: web-seed only torrent (no tracker, like archive.org's)"
 adb push "$TDIR/webseed.torrent" /data/local/tmp/webseed.torrent > /dev/null
@@ -138,7 +147,7 @@ tap_text "Download now"; sleep 15
 shot en-torrent-14-webseed-progress; state "webseed"
 
 note "== T4: remove a torrent (real taps), then Settings -> Torrents"
-tap_text "Remove" || tap_text "Delete"; sleep 2; shot en-torrent-15-remove-dialog
+tap_text "Remove sdm-multi" || tap_text "Remove" || tap_text "Delete"; sleep 2; shot en-torrent-15-remove-dialog
 tap_text "Remove" || tap_text "Delete" || tap_text "Yes"; sleep 3
 shot en-torrent-16-after-remove; state "remove"
 show phone-settings:torrents 3; shot en-torrent-17-settings-torrents
